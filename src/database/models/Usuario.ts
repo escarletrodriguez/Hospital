@@ -8,6 +8,10 @@ export interface IUsuario extends Document {
   rol: "paciente" | "medico" | "admin";
   password: string;
   email: string;
+
+  // Estos campos los agrega timestamps: true
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 const UsuarioSchema = new Schema<IUsuario>(
@@ -45,6 +49,7 @@ const UsuarioSchema = new Schema<IUsuario>(
     password: {
       type: String,
       required: true,
+      select: false,
     },
 
     email: {

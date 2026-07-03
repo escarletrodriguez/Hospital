@@ -1,0 +1,49 @@
+import { Request } from "express";
+import { Strategy as JwtStrategy } from "passport-jwt";
+import UsuarioRepository from "../repositories/UsuarioRepository";
+import ApiError from "../errors/ApiError";
+import { env } from "../config/env";
+
+interface JwtPayload {
+  sub: string;
+}
+
+const cookieExtractor = (req: Request) => {
+  if (req.cookies) {
+    return req.cookies.token;
+  }
+
+  return null;
+};
+
+const jwtStrategy = new JwtStrategy(
+  {
+    jwtFromRequest: cookieExtractor,
+    secretOrKey: env.authJwtSecret,
+  },
+  async (payload: JwtPayload, done) => {
+    try {
+      const repository = new UsuarioRepository();
+
+      const usuario = await repository.getById(payload.sub);
+
+      if (!usuario) {
+        return done(
+          new ApiError({
+            name: "UNAUTHORIZED_ERROR",
+            message: "Usuario no encontrado",
+            code: "ERR_UNAUTH",
+            status: 401,
+          }),
+          false
+        );
+      }
+
+      return done(null, usuario);
+    } catch (error) {
+      return done(error, false);
+    }
+  }
+);
+
+export default jwtStrategy;
