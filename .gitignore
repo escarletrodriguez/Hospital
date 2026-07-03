@@ -1,0 +1,85 @@
+# =========================
+# Dependencias
+# =========================
+node_modules/
+
+# =========================
+# Variables de entorno
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Compilación TypeScript
+# =========================
+dist/
+build/
+coverage/
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# Archivos temporales
+# =========================
+tmp/
+temp/
+.cache/
+
+# =========================
+# Sistema operativo
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# VS Code
+# =========================
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# =========================
+# JetBrains
+# =========================
+.idea/
+
+# =========================
+# Archivos de npm
+# =========================
+.npm
+
+# =========================
+# Archivos de pruebas
+# =========================
+.nyc_output/
+
+# =========================
+# Archivos de certificados
+# =========================
+*.pem
+*.key
+*.crt
+
+# =========================
+# MongoDB
+# =========================
+*.mongodb
+*.db
+
+# =========================
+# Archivos comprimidos
+# =========================
+*.zip
+*.tar
+*.gz
